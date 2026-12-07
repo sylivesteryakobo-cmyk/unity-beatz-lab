@@ -1,0 +1,13 @@
+﻿{
+  "name": "unity-beatz-lab",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "install:backend": "cd backend && npm install",
+    "dev": "cd backend && node --watch server.js",
+    "start": "cd backend && node server.js",
+    "setup": "cd backend && npm install",
+    "db:setup": "mysql -u root -p < scripts/setup-mysql.sql"
+  }
+}
+

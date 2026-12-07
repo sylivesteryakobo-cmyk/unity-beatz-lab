@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profaili - Unity Beatz Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar"><div class="navbar-inner">
+    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
+    <div class="nav-links"><a href="/explore.html" class="nav-link">Explore</a><a href="/beats.html" class="nav-link">Beats</a><a href="/create.html" class="nav-link nav-pill">Create</a><a href="/profile.html" class="nav-link" id="navProfile">Profile</a><span id="navUserBadge" class="pill green" style="display:none"></span><a href="/login.html" class="nav-link" id="navLogin" style="display:none">Login</a><a href="/register.html" class="nav-link" id="navRegister" style="display:none">Join</a><button id="navLogout" class="nav-link" style="background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button></div>
+    <button class="nav-mobile-toggle" id="mobileToggle">☰</button></div>
+    <div class="nav-mobile-menu" id="mobileMenu"><a href="/explore.html">Explore</a><a href="/beats.html">Beats</a><a href="/create.html">Create</a><a href="/profile.html" id="mobileNavProfile">Profile</a><a href="/login.html" id="mobileNavLogin" style="display:none">Login</a><a href="/register.html" id="mobileNavRegister" style="display:none">Join</a><button id="mobileNavLogout" style="color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div>
+  </nav>
+  <main class="page"><div class="container" style="max-width:980px" id="profileContent"><div class="empty">Inapakia profile...</div></div></main>
+  <script src="/js/app.js"></script>
+  <script>initNav();</script>
+  <script src="/js/pages/profile.js"></script>
+</body>
+</html>

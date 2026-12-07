@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Beat - Unity Beatz Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar"><div class="navbar-inner">
+    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
+    <div class="nav-links"><a href="/beats.html" class="nav-link">Beats</a><a href="/explore.html" class="nav-link">Explore</a><a href="/create.html" class="nav-link">Create Song</a><a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a><span id="navUserBadge" class="pill green" style="display:none"></span><a href="/login.html" class="nav-link" id="navLogin">Login</a><button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button></div>
+    <button class="nav-mobile-toggle" id="mobileToggle">☰</button></div>
+    <div class="nav-mobile-menu" id="mobileMenu"><a href="/beats.html">Beats</a><a href="/explore.html">Explore</a><a href="/create.html">Create Song</a><a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a><a href="/login.html" id="mobileNavLogin">Login</a><button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div>
+  </nav>
+  <main class="page"><div class="container" style="max-width:900px">
+    <div class="section-head" style="margin-top:8px"><div><span class="eyebrow">Producer Hub</span><h2>Upload beat yako</h2><p>Weka bei, license, na maelezo. Wasanii wataikuta kwenye marketplace.</p></div></div>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="form-stack">
+          <div><label>Jina la beat</label><input id="title" class="input w-full" placeholder="Mfano: Singeli Fire 180BPM" /></div>
+          <div><label>Maelezo</label><textarea id="description" class="input w-full" placeholder="Mood, matumizi, na vibe ya beat..."></textarea></div>
+          <div class="form-grid">
+            <div><label>Genre</label><select id="genre" class="select w-full"><option value="bongo_flava">Bongo Flava</option><option value="singeli">Singeli</option><option value="amapiano">Amapiano</option><option value="afrobeat">Afrobeat</option><option value="hip_hop_swa">Hip-Hop Swahili</option><option value="taarab">Taarab</option></select></div>
+            <div><label>Mood</label><input id="mood" class="input w-full" placeholder="Hype / Romantic / Dark..." /></div>
+          </div>
+          <div class="form-grid">
+            <div><label>BPM</label><input id="bpm" type="number" class="input w-full" placeholder="120" /></div>
+            <div><label>Key</label><input id="musical_key" class="input w-full" placeholder="Am / F#m" /></div>
+          </div>
+          <div class="form-grid">
+            <div><label>Bei (TZS)</label><input id="price_tzs" type="number" class="input w-full" value="0" min="0" /><div class="help">0 = bure. Mfano: 25000</div></div>
+            <div><label>License</label><select id="license_type" class="select w-full"><option value="free">Free</option><option value="mp3_lease">MP3 Lease</option><option value="wav_lease">WAV Lease</option><option value="exclusive">Exclusive</option></select></div>
+          </div>
+          <div><label>Tags (comma separated)</label><input id="tags" class="input w-full" placeholder="singeli, dar, club, fast" /></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="form-stack">
+          <div><label>Audio preview (MP3/WAV)</label><input id="audio" type="file" accept="audio/*" class="input w-full" /><div class="help">Hii ndiyo itakayosikilizwa sokoni.</div></div>
+          <div><label>Cover image (optional)</label><input id="cover" type="file" accept="image/*" class="input w-full" /></div>
+          <div id="previewBox" class="panel soft" style="display:none"><p class="eyebrow" style="margin-bottom:8px">Preview</p><audio id="audioPreview" controls></audio></div>
+          <div class="notice">Kwa toleo hili, malipo yanaonyeshwa kama order intent (bei + license). Unaweza kuongeza mobile money gateway baadaye.</div>
+          <button id="uploadBtn" class="btn-gold" style="width:100%;padding:14px">Chapisha Beat</button>
+          <p id="uploadStatus" class="muted2" style="font-size:.85rem"></p>
+        </div>
+      </div>
+    </div>
+  </div></main>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/upload-beat.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingia - Unity Beatz Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar"><div class="navbar-inner">
+    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
+    <div class="nav-links">
+      <a href="/explore.html" class="nav-link">Explore</a><a href="/beats.html" class="nav-link">Beats</a><a href="/create.html" class="nav-link nav-pill">Create</a>
+      <a href="/register.html" class="nav-link" id="navRegister">Join</a>
+      <a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a>
+      <button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle">☰</button>
+  </div>
+  <div class="nav-mobile-menu" id="mobileMenu"><a href="/explore.html">Explore</a><a href="/beats.html">Beats</a><a href="/create.html">Create</a><a href="/register.html" id="mobileNavRegister">Join</a><a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a><button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div></nav>
+  <main class="page"><div class="container" style="max-width:520px;padding-top:30px">
+    <a href="/" class="text-kijani-light font-mono text-sm no-underline">← Nyumbani</a>
+    <div class="panel" style="margin-top:14px">
+      <span class="eyebrow">Karibu tena</span>
+      <h1 style="font-family:Ubuntu,sans-serif;font-size:2rem;margin-top:8px">Ingia Unity Beatz Lab</h1>
+      <p class="muted" style="margin-top:8px;line-height:1.7">Endelea kuunda, kuhifadhi na kuchapisha kazi zako.</p>
+      <div class="form-stack" style="margin-top:18px">
+        <div><label for="email">Email</label><input id="email" type="email" class="input w-full" placeholder="you@example.com" /></div>
+        <div><label for="password">Password</label><input id="password" type="password" class="input w-full" placeholder="••••••••" /></div>
+        <button id="loginBtn" class="btn-primary" style="width:100%;padding:14px">Ingia</button>
+      </div>
+      <p class="muted2" style="margin-top:14px;font-size:.9rem">Huna akaunti? <a href="/register.html" style="color:var(--ub-green2)">Jiunge bure</a></p>
+    </div>
+  </div></main>
+  <script src="/js/app.js"></script>
+  <script>
+    initNav();
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'Inaingia...';
+      try {
+        const res = await apiPost('/auth/login', { email, password });
+        setToken(res.token); setCurrentUser(res.user); toast('Karibu tena!');
+        window.location.href = '/create.html';
+      } catch (e) { toast(e.message, 'error'); }
+      finally { btn.disabled = false; btn.textContent = 'Ingia'; }
+    });
+  </script>
+  <div id="toast-container" class="toast-container"></div>
+</body>
+</html>

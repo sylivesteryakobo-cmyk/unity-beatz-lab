@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiunge - Unity Beatz Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar"><div class="navbar-inner">
+    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
+    <div class="nav-links">
+      <a href="/explore.html" class="nav-link">Explore</a><a href="/beats.html" class="nav-link">Beats</a><a href="/create.html" class="nav-link nav-pill">Create</a>
+      <a href="/login.html" class="nav-link" id="navLogin">Login</a>
+      <a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a>
+      <span id="navUserBadge" class="pill green" style="display:none"></span>
+      <button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button>
+    </div><button class="nav-mobile-toggle" id="mobileToggle">☰</button></div>
+    <div class="nav-mobile-menu" id="mobileMenu"><a href="/explore.html">Explore</a><a href="/beats.html">Beats</a><a href="/create.html">Create</a><a href="/login.html" id="mobileNavLogin">Login</a><a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a><button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div>
+  </nav>
+  <main class="page"><div class="container" style="max-width:560px;padding-top:30px">
+    <a href="/" class="text-kijani-light font-mono text-sm no-underline">← Nyumbani</a>
+    <div class="panel" style="margin-top:14px">
+      <span class="eyebrow">Anza safari yako</span>
+      <h1 style="font-family:Ubuntu,sans-serif;font-size:2rem;margin-top:8px">Jiunge na Unity Beatz Lab</h1>
+      <p class="muted" style="margin-top:8px;line-height:1.7">Weka muziki wako mbele. Unda, upload beats, na pata wasikilizaji.</p>
+      <div class="form-stack" style="margin-top:18px">
+        <div><label for="username">Jina la msanii / producer</label><input id="username" class="input w-full" placeholder="mfano: AmaniBeatz" /></div>
+        <div><label for="email">Email</label><input id="email" type="email" class="input w-full" placeholder="you@example.com" /></div>
+        <div class="form-grid">
+          <div><label for="region">Mkoa (optional)</label><input id="region" class="input w-full" placeholder="Dar es Salaam" /></div>
+          <div><label for="role">Unafanya nini?</label><select id="role" class="select w-full"><option value="both">Artist & Producer</option><option value="artist">Artist</option><option value="producer">Producer</option></select></div>
+        </div>
+        <div><label for="password">Password</label><input id="password" type="password" class="input w-full" placeholder="Angalau herufi 8" /></div>
+        <button id="registerBtn" class="btn-gold" style="width:100%;padding:14px">Fungua Akaunti</button>
+      </div>
+      <p class="muted2" style="margin-top:14px;font-size:.9rem">Tayari una akaunti? <a href="/login.html" style="color:var(--ub-green2)">Ingia</a></p>
+    </div>
+  </div></main>
+  <script src="/js/app.js"></script>
+  <script>
+    initNav();
+    document.getElementById('registerBtn').addEventListener('click', async () => {
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const region = document.getElementById('region').value.trim();
+      const role = document.getElementById('role').value;
+      const btn = document.getElementById('registerBtn');
+      if (!username) return toast('Jina linahitajika', 'error');
+      btn.disabled = true; btn.textContent = 'Inatengeneza akaunti...';
+      try {
+        const res = await apiPost('/auth/register', { username, email, password, region, role });
+        setToken(res.token); setCurrentUser(res.user); toast('Akaunti imeundwa!');
+        window.location.href = '/create.html';
+      } catch (e) { toast(e.message, 'error'); }
+      finally { btn.disabled = false; btn.textContent = 'Fungua Akaunti'; }
+    });
+  </script>
+  <div id="toast-container" class="toast-container"></div>
+</body>
+</html>
