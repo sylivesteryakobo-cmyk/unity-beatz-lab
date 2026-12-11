@@ -1,4 +1,4 @@
-﻿import 'dotenv/config';
+import './env.js';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -17,8 +17,20 @@ const ROOT = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const UPLOAD_DIR = path.join(PUBLIC_DIR, 'uploads');
 
-for (const dir of ['avatars', 'beats', 'mixes', 'covers', 'misc']) {
-  fs.mkdirSync(path.join(UPLOAD_DIR, dir), { recursive: true });
+// Cloudinary is required for persistent uploads on serverless hosts such as Vercel.
+const CLOUDINARY = {
+  cloud: process.env.CLOUDINARY_CLOUD_NAME,
+  key: process.env.CLOUDINARY_API_KEY,
+  secret: process.env.CLOUDINARY_API_SECRET,
+};
+const cloudinaryEnabled = Boolean(CLOUDINARY.cloud && CLOUDINARY.key && CLOUDINARY.secret);
+const isServerless = Boolean(process.env.VERCEL);
+const useRemoteUploads = cloudinaryEnabled || isServerless;
+
+if (!useRemoteUploads) {
+  for (const dir of ['avatars', 'beats', 'mixes', 'covers', 'misc']) {
+    fs.mkdirSync(path.join(UPLOAD_DIR, dir), { recursive: true });
+  }
 }
 
 const app = express();
@@ -34,17 +46,46 @@ app.use((req, res, next) => {
   next();
 });
 
-const storage = multer.diskStorage({
-  destination(req, file, cb) {
-    const map = { avatar: 'avatars', cover: 'covers', beat: 'beats', mix: 'mixes', vocal: 'mixes' };
-    const folder = map[req.body?.kind] || map[file.fieldname] || 'misc';
-    cb(null, path.join(UPLOAD_DIR, folder));
-  },
-  filename(req, file, cb) {
-    const ext = path.extname(file.originalname || '').toLowerCase() || '.bin';
-    cb(null, `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`);
-  },
-});
+const UPLOAD_FOLDERS = { avatar: 'avatars', cover: 'covers', beat: 'beats', mix: 'mixes', vocal: 'mixes' };
+
+const storage = useRemoteUploads
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination(req, file, cb) {
+        const folder = UPLOAD_FOLDERS[req.body?.kind] || UPLOAD_FOLDERS[file.fieldname] || 'misc';
+        cb(null, path.join(UPLOAD_DIR, folder));
+      },
+      filename(req, file, cb) {
+        const ext = path.extname(file.originalname || '').toLowerCase() || '.bin';
+        cb(null, `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`);
+      },
+    });
+
+async function uploadToCloudinary(file, kind) {
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = `${process.env.CLOUDINARY_FOLDER || 'unity-beatz-lab'}/${kind}`;
+  const signature = crypto
+    .createHash('sha1')
+    .update(`folder=${folder}&timestamp=${timestamp}${CLOUDINARY.secret}`)
+    .digest('hex');
+
+  const form = new FormData();
+  form.append('file', new Blob([file.buffer], { type: file.mimetype || 'application/octet-stream' }), file.originalname || 'upload');
+  form.append('api_key', CLOUDINARY.key);
+  form.append('timestamp', String(timestamp));
+  form.append('folder', folder);
+  form.append('signature', signature);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/auto/upload`, {
+    method: 'POST',
+    body: form,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.secure_url) {
+    throw new Error(data.error?.message || 'Cloudinary upload failed');
+  }
+  return data.secure_url;
+}
 
 const upload = multer({
   storage,
@@ -184,9 +225,28 @@ app.get('/api/auth/me', authMiddleware, async (req, res) => {
 
 /* Uploads */
 app.post('/api/upload', authMiddleware, upload.single('file'), async (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
-  const rel = `/uploads/${path.basename(path.dirname(req.file.path))}/${req.file.filename}`.replace(/\\/g, '/');
-  res.json({ url: rel, filename: req.file.filename, mimetype: req.file.mimetype, size: req.file.size });
+  try {
+    if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+
+    const kind = UPLOAD_FOLDERS[req.body?.kind] || UPLOAD_FOLDERS[req.file.fieldname] || 'misc';
+
+    if (cloudinaryEnabled) {
+      const url = await uploadToCloudinary(req.file, kind);
+      return res.json({ url, filename: req.file.originalname, mimetype: req.file.mimetype, size: req.file.size });
+    }
+
+    if (isServerless) {
+      return res.status(503).json({
+        error: 'Uploads need Cloudinary on this host. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.',
+      });
+    }
+
+    const rel = `/uploads/${path.basename(path.dirname(req.file.path))}/${req.file.filename}`.replace(/\\/g, '/');
+    res.json({ url: rel, filename: req.file.filename, mimetype: req.file.mimetype, size: req.file.size });
+  } catch (err) {
+    console.error('[api/upload]', err.message);
+    res.status(500).json({ error: err.message });
+  }
 });
 
 /* AI generation */
@@ -560,11 +620,6 @@ async function updateMe(req, res) {
 }
 app.patch('/api/users/me', authMiddleware, updateMe);
 app.patch('/api/users', authMiddleware, updateMe);
-    params.push(req.user.id);
-    await query(`UPDATE users SET ${set.join(', ')} WHERE id=?`, params);
-    res.json(await getUserById(req.user.id));
-  } catch (err) { res.status(500).json({ error: err.message }); }
-});
 
 /* Notifications */
 app.get('/api/me/notifications', authMiddleware, async (req, res) => {
@@ -624,9 +679,14 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: err.message || 'Server error' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Unity Beatz Lab running on ${APP_URL}`);
-});
+export default app;
+
+// Vercel (and other serverless platforms) import the app instead of listening.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Unity Beatz Lab running on ${APP_URL}`);
+  });
+}
 
 
 

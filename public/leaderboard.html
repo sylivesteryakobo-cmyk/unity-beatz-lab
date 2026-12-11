@@ -1,59 +1,50 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bora Zaidi â€“ Unity Beatz Lab</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Leaderboard — Unity Beatz Lab</title>
+  <meta name="description" content="The most-voted songs and creators on Unity Beatz Lab." />
+  <meta name="theme-color" content="#070908" />
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a href="/" class="nav-logo">Unity <span>Beatz</span> Lab</a>
-      <div class="nav-links">
-        <a href="/create.html" class="nav-link">ðŸŽµ Unda</a>
-        <a href="/leaderboard.html" class="nav-link">ðŸ† Bora</a>
-        <a href="/profile.html" class="nav-link" id="navProfile" style="display:none">ðŸ‘¤ Profaili</a>
-        <a href="/login.html" class="nav-link" id="navLogin">ðŸ”‘ Ingia</a>
-        <a href="/register.html" class="nav-link" id="navRegister">ðŸ“ Jiunge</a>
-        <button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#f87171">ðŸšª Toka</button>
-      </div>
-      <button class="nav-mobile-toggle" id="mobileToggle">â˜°</button>
-    </div>
-    <div class="nav-mobile-menu" id="mobileMenu">
-      <a href="/create.html">ðŸŽµ Unda Wimbo</a>
-      <a href="/leaderboard.html">ðŸ† Ubao wa Ushindi</a>
-      <a href="/profile.html" id="mobileNavProfile" style="display:none">ðŸ‘¤ Profaili</a>
-      <a href="/login.html" id="mobileNavLogin">ðŸ”‘ Ingia</a>
-      <a href="/register.html" id="mobileNavRegister">ðŸ“ Jiunge</a>
-      <button id="mobileNavLogout" style="display:none;color:#f87171;background:none;border:none;cursor:pointer;font-size:1rem;text-align:left;display:flex;align-items:center;gap:8px;padding:0">ðŸšª Toka</button>
-    </div>
-  </nav>
+  <div id="site-header"></div>
 
-  <main class="min-h-screen" style="background:#0D0D0D">
-    <div class="max-w-2xl mx-auto px-4 py-8">
-      <div class="mb-8">
-        <span class="eyebrow">Bora Zaidi</span>
-        <h1 class="font-display font-bold text-4xl mt-2 text-mchanga">Ubao wa Ushindi ðŸ†</h1>
-        <p class="text-mchanga/50 mt-1">Nyimbo zilizopokea kura nyingi zaidi</p>
+  <main id="main" class="page">
+    <div class="container-narrow">
+      <div class="page-head">
+        <span class="eyebrow">Leaderboard</span>
+        <h1>Ubao wa Ushindi</h1>
+        <p>Nyimbo zilizopokea kura nyingi zaidi. Every vote puts a creator higher — listen, vote, and share.</p>
       </div>
-      <div class="flex flex-col gap-3" id="leaderboard-list">
-        <div class="text-center py-16 text-mchanga/30">
-          <div class="spinner spinner-md mx-auto"></div>
-          <p class="mt-4">Inapakia...</p>
+
+      <div class="panel" style="margin-top:24px;padding:14px 18px">
+        <div class="row-between">
+          <span class="pill green">Top 50 songs</span>
+          <span class="muted2 text-sm font-mono">Updated live</span>
         </div>
       </div>
+
+      <section class="section" style="margin-top:20px">
+        <div class="leaderboard-list" id="leaderboard-list">
+          <div class="loading-block">
+            <div class="spinner spinner-md"></div>
+            <span class="font-mono text-sm">Inapakia...</span>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
+  <div id="site-footer"></div>
+  <div id="toast-container" class="toast-container"></div>
+
   <script src="/js/app.js"></script>
-  <script>initNav();</script>
   <script src="/js/pages/leaderboard.js"></script>
 </body>
 </html>
-
-

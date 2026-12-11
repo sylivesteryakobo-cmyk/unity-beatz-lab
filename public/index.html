@@ -1,127 +1,114 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Unity Beatz Lab</title>
-  <meta name="description" content="Unity Beatz Lab - Tanzania's music creation and beat marketplace platform." />
-  <meta name="theme-color" content="#1f8f5f" />
+  <title>Unity Beatz Lab — Make music. Move culture.</title>
+  <meta name="description" content="Unity Beatz Lab is Tanzania's AI music studio and beat marketplace. Create songs, record vocals, sell beats, and join creator challenges." />
+  <meta name="theme-color" content="#070908" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
-      <div class="nav-links">
-        <a href="/explore.html" class="nav-link">Explore</a>
-        <a href="/beats.html" class="nav-link">Beats</a>
-        <a href="/challenges.html" class="nav-link">Challenges</a>
-        <a href="/create.html" class="nav-link nav-pill">Create</a>
-        <a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a>
-        <span id="navUserBadge" class="pill green" style="display:none"></span>
-        <a href="/login.html" class="nav-link" id="navLogin">Login</a>
-        <a href="/register.html" class="nav-link" id="navRegister">Join</a>
-        <button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button>
-      </div>
-      <button class="nav-mobile-toggle" id="mobileToggle">☰</button>
-    </div>
-    <div class="nav-mobile-menu" id="mobileMenu">
-      <a href="/explore.html">Explore</a>
-      <a href="/beats.html">Beat Marketplace</a>
-      <a href="/challenges.html">Challenges</a>
-      <a href="/create.html">Create Song</a>
-      <a href="/upload-beat.html">Upload Beat</a>
-      <a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a>
-      <a href="/login.html" id="mobileNavLogin">Login</a>
-      <a href="/register.html" id="mobileNavRegister">Join</a>
-      <button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;cursor:pointer;font-size:1rem;text-align:left;padding:0">Logout</button>
-    </div>
-  </nav>
+  <div id="site-header"></div>
 
-  <main class="page">
+  <main id="main" class="page page-home">
     <section class="hero">
       <div class="container hero-wrap">
         <div>
-          <span class="eyebrow hero-badge">Tanzania • AI • Beats • Community</span>
-          <h1>Make music.<br><span class="text-gradient-gold">Move culture.</span></h1>
-          <p class="lead">Unity Beatz Lab ni jukwaa la watunzi, waimbaji na producers wa Tanzania kuunda nyimbo kwa AI, kununua beats, kushindana kwenye challenges, na kukuza hadhira.</p>
+          <span class="eyebrow hero-badge">Tanzania · AI · Beats · Community</span>
+          <h1>Make music.<span class="accent text-gradient-gold">Move culture.</span></h1>
+          <p class="lead">Jukwaa la watunzi, waimbaji na producers wa Tanzania. Unda nyimbo kwa AI, rekodi sauti, nunua au uza beats, na shindana kwenye challenges — yote mahali pamoja.</p>
           <div class="hero-actions">
             <a href="/create.html" class="btn-gold">Create with AI</a>
-            <a href="/beats.html" class="btn-secondary">Browse Beats</a>
-            <a href="/upload-beat.html" class="btn-ghost">Upload Beat</a>
+            <a href="/beats.html" class="btn-secondary">Browse beats</a>
+            <a href="/upload-beat.html" class="btn-ghost">Sell a beat</a>
           </div>
-          <div class="stat-row" id="homeStats">
-            <div class="stat"><div class="num" id="statCreators">0</div><div class="lbl">CREATORS</div></div>
-            <div class="stat"><div class="num" id="statSongs">0</div><div class="lbl">SONGS</div></div>
-            <div class="stat"><div class="num" id="statBeats">0</div><div class="lbl">BEATS</div></div>
-            <div class="stat"><div class="num" id="statPlays">0</div><div class="lbl">PLAYS</div></div>
+          <div class="hero-note">Free to start · No studio needed · Built for East African sound</div>
+          <div class="meta" style="margin-top:20px">
+            <a href="/explore.html?genre=bongo_flava" class="genre-pill">Bongo Flava</a>
+            <a href="/explore.html?genre=singeli" class="genre-pill">Singeli</a>
+            <a href="/explore.html?genre=taarab" class="genre-pill">Taarab</a>
+            <a href="/explore.html?genre=amapiano" class="genre-pill">Amapiano</a>
           </div>
-        </div>
-        <div class="panel hero-card">
-          <div>
-            <div class="row-between"><span class="pill gold">Built for TZ creators</span><span class="badge-live">Live studio</span></div>
-            <h3 style="font-family:Ubuntu,sans-serif;font-size:1.6rem;margin-top:18px;line-height:1.2">From idea to release, fast.</h3>
-            <p class="muted" style="margin-top:10px;line-height:1.7">Chagua genre, andika hoja, tengeneza lyrics + beat, rekodi sauti, changanya, kisha chapisha. Producers wanaweza kuuza beats kwa bei yao.</p>
-          </div>
-          <div class="list" style="margin-top:18px">
-            <div class="panel soft"><div class="row-between"><span>AI Lyrics (Gemini)</span><span class="pill green">Ready</span></div></div>
-            <div class="panel soft"><div class="row-between"><span>Beat Generation / Upload</span><span class="pill green">Ready</span></div></div>
-            <div class="panel soft"><div class="row-between"><span>Voice Record + Mix</span><span class="pill green">Browser</span></div></div>
-            <div class="panel soft"><div class="row-between"><span>Marketplace + Challenges</span><span class="pill green">New</span></div></div>
+          <div class="stat-row hero-stats" id="homeStats">
+            <div class="stat"><div class="num" id="statCreators">0</div><div class="lbl">Creators</div></div>
+            <div class="stat"><div class="num" id="statSongs">0</div><div class="lbl">Songs</div></div>
+            <div class="stat"><div class="num" id="statBeats">0</div><div class="lbl">Beats</div></div>
+            <div class="stat"><div class="num" id="statPlays">0</div><div class="lbl">Plays</div></div>
           </div>
         </div>
+
+        <aside class="panel hero-card" aria-label="Studio preview">
+          <div class="row-between">
+            <span class="pill gold">Built for TZ creators</span>
+            <span class="badge-live">Live studio</span>
+          </div>
+          <h2 style="font-size:1.7rem;margin-top:20px">From idea to release, fast.</h2>
+          <p class="muted" style="margin-top:9px;font-size:.9rem">Chagua genre, andika hoja, tengeneza lyrics na beat, rekodi sauti, changanya — kisha chapisha kwa hadhira yako.</p>
+
+          <div class="studio-track">
+            <div class="studio-cover" aria-hidden="true">🎧</div>
+            <div class="studio-track-info">
+              <strong>Muungano (Studio demo)</strong>
+              <span>Bongo Flava · 95 BPM · AI draft</span>
+            </div>
+            <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature-row"><span><strong>AI lyrics</strong> · Gemini</span><span class="pill green">Ready</span></div>
+            <div class="feature-row"><span><strong>Beat generation</strong> · MusicGen</span><span class="pill green">Ready</span></div>
+            <div class="feature-row"><span><strong>Voice record + mix</strong> · Browser</span><span class="pill green">Ready</span></div>
+            <div class="feature-row"><span><strong>Marketplace + challenges</strong></span><span class="pill gold">New</span></div>
+          </div>
+
+          <a href="/create.html" class="btn-gold btn-block" style="margin-top:16px">Open the studio →</a>
+        </aside>
       </div>
     </section>
 
     <div class="container">
       <section class="section">
         <div class="section-head">
-          <div><span class="eyebrow">Trending now</span><h2>Nyimbo zinazopanda</h2></div>
-          <a href="/explore.html?sort=trending" class="btn-secondary btn-sm">See all</a>
+          <div><span class="eyebrow">Trending now</span><h2>Nyimbo zinazopanda</h2><p>What Tanzania is playing right now.</p></div>
+          <a href="/explore.html?sort=trending" class="section-link">See all →</a>
         </div>
         <div id="trendingSongs" class="grid-3"></div>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <div><span class="eyebrow">Beat marketplace</span><h2>Beats fursa kwa creators</h2></div>
-          <a href="/beats.html" class="btn-secondary btn-sm">Open marketplace</a>
+          <div><span class="eyebrow">Beat marketplace</span><h2>Beats fursa kwa creators</h2><p>Lease or buy production-ready sounds from local producers.</p></div>
+          <a href="/beats.html" class="section-link">Open marketplace →</a>
         </div>
         <div id="topBeats" class="grid-3"></div>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <div><span class="eyebrow">Challenges</span><h2>Shindana, julikana, grow</h2></div>
-          <a href="/challenges.html" class="btn-secondary btn-sm">View challenges</a>
+          <div><span class="eyebrow">Challenges</span><h2>Shindana, julikana, grow</h2><p>Weekly themes. Real exposure. Community votes.</p></div>
+          <a href="/challenges.html" class="section-link">View challenges →</a>
         </div>
         <div id="homeChallenges" class="grid-2"></div>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <div><span class="eyebrow">Fresh drops</span><h2>Hivi karibuni</h2></div>
-          <a href="/explore.html?sort=new" class="btn-secondary btn-sm">Explore</a>
+          <div><span class="eyebrow">Fresh drops</span><h2>Hivi karibuni</h2><p>The newest releases from the lab.</p></div>
+          <a href="/explore.html?sort=new" class="section-link">Explore →</a>
         </div>
         <div id="latestSongs" class="grid-3"></div>
       </section>
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <div class="font-display" style="font-weight:700;font-size:1.1rem">Unity <span style="color:var(--ub-gold)">Beatz</span> Lab</div>
-        <div class="footer-text" style="margin-top:6px">Sauti ya Umoja. Nguvu ya Ubunifu. Built for Tanzania.</div>
-      </div>
-      <div class="footer-tech"><span>AI Studio</span><span>Beat Market</span><span>Creator Challenges</span></div>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+  <div id="toast-container" class="toast-container"></div>
 
   <script src="/js/app.js"></script>
   <script src="/js/audio.js"></script>

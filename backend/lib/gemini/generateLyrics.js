@@ -1,4 +1,4 @@
-﻿const GENRE_LABELS = {
+const GENRE_LABELS = {
   bongo_flava: 'Bongo Flava',
   singeli: 'Singeli',
   taarab: 'Taarab',
@@ -43,7 +43,7 @@ Tone: ${req.tone ?? 'youthful, proud, unifying, and hopeful'}.
 Structure:
   - Chorus: exactly 4 lines
   - Verse: exactly 8 lines
-  - A short, accurate historical fact about the Muungano (1â€“2 sentences)
+  - A short, accurate historical fact about the Muungano (1–2 sentences)
   - A suggested song title (max 5 words)
 
 The lyrics must reference real benefits of the Union (freedom of movement, shared education, economic strength, cultural unity).

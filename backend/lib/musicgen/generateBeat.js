@@ -1,4 +1,4 @@
-﻿const GENRE_PROMPTS = {
+const GENRE_PROMPTS = {
   amapiano: 'Amapiano instrumental beat. Log drum bass, airy pads, shaker percussion, soulful piano chords, {bpm} BPM, South African amapiano groove with Tanzanian flavor, no vocals.',
   bongo_flava: 'Upbeat Bongo Flava instrumental beat. Driving African drums, melodic piano riff, modern trap hi-hats, {bpm} BPM, major key, clean production, no vocals.',
   singeli: 'High-energy Singeli beat. Very fast tempo {bpm} BPM, frantic electronic drums, repetitive synth melody, gritty Tanzanian bassline, raw and danceable, no vocals.',

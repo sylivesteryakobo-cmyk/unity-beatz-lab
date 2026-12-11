@@ -1,45 +1,82 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jiunge - Unity Beatz Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jiunge — Unity Beatz Lab</title>
+  <meta name="description" content="Create your free Unity Beatz Lab account and start making music with AI, recording vocals and selling beats." />
+  <meta name="theme-color" content="#070908" />
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <nav class="navbar"><div class="navbar-inner">
-    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
-    <div class="nav-links">
-      <a href="/explore.html" class="nav-link">Explore</a><a href="/beats.html" class="nav-link">Beats</a><a href="/create.html" class="nav-link nav-pill">Create</a>
-      <a href="/login.html" class="nav-link" id="navLogin">Login</a>
-      <a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a>
-      <span id="navUserBadge" class="pill green" style="display:none"></span>
-      <button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button>
-    </div><button class="nav-mobile-toggle" id="mobileToggle">☰</button></div>
-    <div class="nav-mobile-menu" id="mobileMenu"><a href="/explore.html">Explore</a><a href="/beats.html">Beats</a><a href="/create.html">Create</a><a href="/login.html" id="mobileNavLogin">Login</a><a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a><button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div>
-  </nav>
-  <main class="page"><div class="container" style="max-width:560px;padding-top:30px">
-    <a href="/" class="text-kijani-light font-mono text-sm no-underline">← Nyumbani</a>
-    <div class="panel" style="margin-top:14px">
-      <span class="eyebrow">Anza safari yako</span>
-      <h1 style="font-family:Ubuntu,sans-serif;font-size:2rem;margin-top:8px">Jiunge na Unity Beatz Lab</h1>
-      <p class="muted" style="margin-top:8px;line-height:1.7">Weka muziki wako mbele. Unda, upload beats, na pata wasikilizaji.</p>
-      <div class="form-stack" style="margin-top:18px">
-        <div><label for="username">Jina la msanii / producer</label><input id="username" class="input w-full" placeholder="mfano: AmaniBeatz" /></div>
-        <div><label for="email">Email</label><input id="email" type="email" class="input w-full" placeholder="you@example.com" /></div>
-        <div class="form-grid">
-          <div><label for="region">Mkoa (optional)</label><input id="region" class="input w-full" placeholder="Dar es Salaam" /></div>
-          <div><label for="role">Unafanya nini?</label><select id="role" class="select w-full"><option value="both">Artist & Producer</option><option value="artist">Artist</option><option value="producer">Producer</option></select></div>
+  <div id="site-header"></div>
+
+  <main id="main" class="auth-main">
+    <div class="auth-shell">
+      <aside class="auth-brand" aria-label="Why join Unity Beatz Lab">
+        <div>
+          <span class="eyebrow">Anza safari yako</span>
+          <h2 style="margin-top:14px">Put your sound in front of Tanzania.</h2>
+          <p>Weka muziki wako mbele. Unda nyimbo kwa AI, upload beats, na pata wasikilizaji wa kweli.</p>
         </div>
-        <div><label for="password">Password</label><input id="password" type="password" class="input w-full" placeholder="Angalau herufi 8" /></div>
-        <button id="registerBtn" class="btn-gold" style="width:100%;padding:14px">Fungua Akaunti</button>
-      </div>
-      <p class="muted2" style="margin-top:14px;font-size:.9rem">Tayari una akaunti? <a href="/login.html" style="color:var(--ub-green2)">Ingia</a></p>
+        <div class="auth-benefits">
+          <div class="auth-benefit">Create lyrics and beats in minutes</div>
+          <div class="auth-benefit">Record and mix vocals in the browser</div>
+          <div class="auth-benefit">Publish songs and collect votes</div>
+          <div class="auth-benefit">Set your own beat prices in TZS</div>
+        </div>
+        <div class="meta">
+          <span class="pill green">No credit card</span>
+          <span class="pill gold">Creator owned</span>
+        </div>
+      </aside>
+
+      <section class="panel auth-card">
+        <span class="eyebrow">Free account</span>
+        <h1>Jiunge na Unity Beatz Lab</h1>
+        <p>Create your profile and start releasing from the browser.</p>
+        <div class="form-stack" style="margin-top:22px">
+          <div>
+            <label for="username">Jina la msanii / producer</label>
+            <input id="username" class="input w-full" placeholder="mfano: AmaniBeatz" autocomplete="nickname" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" class="input w-full" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="region">Mkoa (optional)</label>
+              <input id="region" class="input w-full" placeholder="Dar es Salaam" />
+            </div>
+            <div>
+              <label for="role">Unafanya nini?</label>
+              <select id="role" class="select w-full">
+                <option value="both">Artist & Producer</option>
+                <option value="artist">Artist</option>
+                <option value="producer">Producer</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input id="password" type="password" class="input w-full" placeholder="Angalau herufi 8" autocomplete="new-password" />
+            <p class="help">Use at least 8 characters.</p>
+          </div>
+          <button id="registerBtn" class="btn-gold btn-block" type="button" style="min-height:52px">Fungua Akaunti</button>
+        </div>
+        <p class="auth-switch">Tayari una akaunti? <a href="/login.html">Ingia</a></p>
+      </section>
     </div>
-  </div></main>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-container" class="toast-container"></div>
+
   <script src="/js/app.js"></script>
   <script>
     initNav();
@@ -51,6 +88,8 @@
       const role = document.getElementById('role').value;
       const btn = document.getElementById('registerBtn');
       if (!username) return toast('Jina linahitajika', 'error');
+      if (!email) return toast('Email inahitajika', 'error');
+      if (password.length < 8) return toast('Password iwe na herufi 8 au zaidi', 'error');
       btn.disabled = true; btn.textContent = 'Inatengeneza akaunti...';
       try {
         const res = await apiPost('/auth/register', { username, email, password, region, role });
@@ -60,6 +99,5 @@
       finally { btn.disabled = false; btn.textContent = 'Fungua Akaunti'; }
     });
   </script>
-  <div id="toast-container" class="toast-container"></div>
 </body>
 </html>

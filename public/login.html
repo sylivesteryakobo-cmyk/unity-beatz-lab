@@ -1,40 +1,64 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ingia - Unity Beatz Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ingia — Unity Beatz Lab</title>
+  <meta name="description" content="Sign in to Unity Beatz Lab to create songs, upload beats and manage your creator profile." />
+  <meta name="theme-color" content="#070908" />
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <nav class="navbar"><div class="navbar-inner">
-    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
-    <div class="nav-links">
-      <a href="/explore.html" class="nav-link">Explore</a><a href="/beats.html" class="nav-link">Beats</a><a href="/create.html" class="nav-link nav-pill">Create</a>
-      <a href="/register.html" class="nav-link" id="navRegister">Join</a>
-      <a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a>
-      <button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button>
+  <div id="site-header"></div>
+
+  <main id="main" class="auth-main">
+    <div class="auth-shell">
+      <aside class="auth-brand" aria-label="Why join Unity Beatz Lab">
+        <div>
+          <span class="eyebrow">Karibu tena</span>
+          <h2 style="margin-top:14px">Your next release starts here.</h2>
+          <p>Endelea kuunda, kuhifadhi na kuchapisha kazi zako. Your studio, marketplace and audience in one place.</p>
+        </div>
+        <div class="auth-benefits">
+          <div class="auth-benefit">AI lyrics and beat generation</div>
+          <div class="auth-benefit">Browser recording and mixing</div>
+          <div class="auth-benefit">Sell beats to local artists</div>
+          <div class="auth-benefit">Join creator challenges</div>
+        </div>
+        <div class="meta">
+          <span class="pill green">Free to start</span>
+          <span class="pill gold">Built in Tanzania</span>
+        </div>
+      </aside>
+
+      <section class="panel auth-card">
+        <span class="eyebrow">Account</span>
+        <h1>Ingia Unity Beatz Lab</h1>
+        <p>Use your email and password to pick up where you left off.</p>
+        <div class="form-stack" style="margin-top:22px">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" class="input w-full" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input id="password" type="password" class="input w-full" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button id="loginBtn" class="btn-gold btn-block" type="button" style="min-height:52px">Ingia</button>
+        </div>
+        <p class="auth-switch">Huna akaunti? <a href="/register.html">Jiunge bure</a></p>
+        <p class="help" style="margin-top:16px">By signing in you agree to keep the community respectful and original.</p>
+      </section>
     </div>
-    <button class="nav-mobile-toggle" id="mobileToggle">☰</button>
-  </div>
-  <div class="nav-mobile-menu" id="mobileMenu"><a href="/explore.html">Explore</a><a href="/beats.html">Beats</a><a href="/create.html">Create</a><a href="/register.html" id="mobileNavRegister">Join</a><a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a><button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div></nav>
-  <main class="page"><div class="container" style="max-width:520px;padding-top:30px">
-    <a href="/" class="text-kijani-light font-mono text-sm no-underline">← Nyumbani</a>
-    <div class="panel" style="margin-top:14px">
-      <span class="eyebrow">Karibu tena</span>
-      <h1 style="font-family:Ubuntu,sans-serif;font-size:2rem;margin-top:8px">Ingia Unity Beatz Lab</h1>
-      <p class="muted" style="margin-top:8px;line-height:1.7">Endelea kuunda, kuhifadhi na kuchapisha kazi zako.</p>
-      <div class="form-stack" style="margin-top:18px">
-        <div><label for="email">Email</label><input id="email" type="email" class="input w-full" placeholder="you@example.com" /></div>
-        <div><label for="password">Password</label><input id="password" type="password" class="input w-full" placeholder="••••••••" /></div>
-        <button id="loginBtn" class="btn-primary" style="width:100%;padding:14px">Ingia</button>
-      </div>
-      <p class="muted2" style="margin-top:14px;font-size:.9rem">Huna akaunti? <a href="/register.html" style="color:var(--ub-green2)">Jiunge bure</a></p>
-    </div>
-  </div></main>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-container" class="toast-container"></div>
+
   <script src="/js/app.js"></script>
   <script>
     initNav();
@@ -42,6 +66,7 @@
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
       const btn = document.getElementById('loginBtn');
+      if (!email || !password) return toast('Email na password zinahitajika', 'error');
       btn.disabled = true; btn.textContent = 'Inaingia...';
       try {
         const res = await apiPost('/auth/login', { email, password });
@@ -50,7 +75,7 @@
       } catch (e) { toast(e.message, 'error'); }
       finally { btn.disabled = false; btn.textContent = 'Ingia'; }
     });
+    document.getElementById('password').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
   </script>
-  <div id="toast-container" class="toast-container"></div>
 </body>
 </html>

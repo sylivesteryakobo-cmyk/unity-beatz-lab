@@ -1,60 +1,50 @@
-﻿/* ============================================================
-   Unity Beatz Lab â€“ Leaderboard Page
+/* ============================================================
+   Unity Beatz Lab — Leaderboard
    ============================================================ */
-
 (async function loadLeaderboard() {
+  initNav();
+
   const list = document.getElementById('leaderboard-list');
   if (!list) return;
 
-  await requireAuth();
+  list.innerHTML = Array.from({ length: 8 }, () => `
+    <div class="rank-row" aria-hidden="true">
+      <div class="skeleton" style="width:44px;height:44px;border-radius:13px;flex-shrink:0"></div>
+      <div class="rank-info">
+        <div class="skeleton skeleton-line" style="width:55%"></div>
+        <div class="skeleton skeleton-line" style="width:30%;margin-top:6px"></div>
+      </div>
+      <div class="skeleton" style="width:42px;height:34px;border-radius:10px"></div>
+    </div>`).join('');
 
   try {
-    const headers = getToken() ? authHeaders() : {};
-    const res = await fetch('/api/songs?limit=50', { headers });
-    const data = await res.json();
+    const data = await apiGet('/songs?limit=50');
     const songs = data.songs || [];
 
-    if (songs.length === 0) {
-      list.innerHTML = `
-        <div class="card text-center py-16 text-mchanga/30">
-          <p style="font-size:2.25rem;margin-bottom:12px">ðŸŽµ</p>
-          <p>Bado hakuna nyimbo. Kuwa wa kwanza!</p>
-          <a href="/create.html" class="btn-primary mt-6 inline-flex" style="display:inline-flex">Unda Wimbo</a>
-        </div>`;
+    if (!songs.length) {
+      list.innerHTML = emptyState('🎵', 'Bado hakuna nyimbo', 'Kuwa wa kwanza kuchapisha na kuanza kupanda leaderboard.', '<a href="/create.html" class="btn-gold btn-sm">Unda Wimbo</a>');
       return;
     }
 
-    let html = '';
-    songs.forEach((song, idx) => {
-      const rankClass = idx === 0 ? 'bg-dhahabu text-usiku' : idx === 1 ? 'text-mchanga' : idx === 2 ? 'text-orange-300' : 'text-mchanga/40';
-      const rankBg = idx === 0 ? 'background:var(--color-dhahabu)' : idx === 1 ? 'background:rgba(245,230,200,0.2)' : idx === 2 ? 'background:rgba(194,65,0,0.3)' : 'background:var(--color-elevated)';
-
-      html += `
-        <a href="/song.html?id=${song.id}" class="card flex items-center gap-4 hover:border-kijani/40 transition-colors no-underline">
-          <div style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Ubuntu',system-ui,sans-serif;font-weight:700;flex-shrink:0;${rankBg};color:${idx === 0 ? 'var(--color-usiku)' : idx === 1 ? 'var(--color-mchanga)' : idx === 2 ? '#fdba74' : 'rgba(245,230,200,0.4)'}">${idx + 1}</div>
-          <div class="flex-1 min-w-0">
-            <p class="font-display font-semibold text-mchanga truncate">${song.title}</p>
-            <div class="flex items-center gap-2 mt-0.5">
-              <span class="text-xs text-mchanga/40">${song.user?.username || 'Anonymous'}</span>
-              <span class="text-mchanga/20">Â·</span>
-              <span class="genre-pill text-xs py-0.5">${GENRE_LABELS[song.genre] || song.genre}</span>
-            </div>
-          </div>
-          <div class="flex flex-col items-center flex-shrink-0">
-            <span class="font-display font-bold text-kijani-light text-lg">${song.votes_count}</span>
-            <span class="text-xs text-mchanga/30">kura</span>
-          </div>
-        </a>`;
-    });
-
-    list.innerHTML = html;
+    list.innerHTML = songs.map((song, idx) => `
+      <a href="/song.html?id=${encodeURIComponent(song.id)}" class="rank-row">
+        <span class="rank-num" aria-label="Rank ${idx + 1}">${idx + 1}</span>
+        <span class="rank-info">
+          <span class="rank-title">${escapeHtml(song.title || 'Untitled song')}</span>
+          <span class="rank-sub">
+            <span>${escapeHtml(song.user?.username || 'Anonymous')}</span>
+            <span aria-hidden="true">·</span>
+            <span class="genre-pill">${escapeHtml(GENRE_LABELS[song.genre] || song.genre || 'Song')}</span>
+            ${song.created_at ? `<span class="text-xs">${formatDate(song.created_at)}</span>` : ''}
+          </span>
+        </span>
+        <span class="rank-votes">
+          <b>${formatNumber(song.votes_count || 0)}</b>
+          <span>kura</span>
+        </span>
+      </a>`).join('');
   } catch (err) {
     console.error(err);
-    list.innerHTML = `
-      <div class="card text-center py-16 text-mchanga/30">
-        <p>Hitilafu katika kupakia nyimbo. Jaribu tena baadaye.</p>
-        <button onclick="location.reload()" class="btn-ghost mt-4">Jaribu tena</button>
-      </div>`;
+    list.innerHTML = emptyState('⚠️', 'Hitilafu katika kupakia nyimbo', 'Jaribu tena baadaye.', '<button onclick="location.reload()" class="btn-secondary btn-sm" type="button">Jaribu tena</button>');
   }
 })();
-

@@ -1,4 +1,4 @@
-﻿import mysql from 'mysql2/promise';
+import mysql from 'mysql2/promise';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -6,16 +6,46 @@ import { fileURLToPath } from 'url';
 let pool = null;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export function createPool() {
-  if (pool) return pool;
-  pool = mysql.createPool({
+function connectionOptions() {
+  const url = process.env.MYSQL_URL || process.env.DATABASE_URL;
+
+  if (url) {
+    const parsed = new URL(url);
+    const needsSsl = process.env.MYSQL_SSL === 'true' || /ssl-mode=required|ssl=true/i.test(url);
+    return {
+      host: parsed.hostname,
+      port: parseInt(parsed.port || '3306', 10),
+      user: decodeURIComponent(parsed.username || ''),
+      password: decodeURIComponent(parsed.password || ''),
+      database: decodeURIComponent(parsed.pathname.replace(/^\//, '')),
+      ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+    };
+  }
+
+  return {
     host: process.env.MYSQL_HOST || 'localhost',
-    port: parseInt(process.env.MYSQL_PORT || '3306'),
+    port: parseInt(process.env.MYSQL_PORT || '3306', 10),
     user: process.env.MYSQL_USER || 'root',
     password: process.env.MYSQL_PASSWORD || '',
     database: process.env.MYSQL_DATABASE || 'unity_beats_lab',
+    ...(process.env.MYSQL_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {}),
+  };
+}
+
+export function createPool() {
+  if (pool) return pool;
+
+  const connectionLimit = parseInt(process.env.MYSQL_CONNECTION_LIMIT || '', 10)
+    || (process.env.VERCEL ? 3 : 10);
+
+  pool = mysql.createPool({
+    ...connectionOptions(),
     waitForConnections: true,
-    connectionLimit: 10,
+    connectionLimit,
+    maxIdle: connectionLimit,
+    idleTimeout: 60000,
+    queueLimit: 0,
+    enableKeepAlive: true,
     namedPlaceholders: false,
   });
   return pool;
@@ -59,4 +89,3 @@ export async function initDb() {
     conn.release();
   }
 }
-

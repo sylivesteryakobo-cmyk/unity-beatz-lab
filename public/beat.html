@@ -1,22 +1,32 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beat - Unity Beatz Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beat — Unity Beatz Lab</title>
+  <meta name="description" content="Preview beats from Tanzanian producers, check license terms, and request the beat on Unity Beatz Lab." />
+  <meta name="theme-color" content="#070908" />
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
-  <nav class="navbar"><div class="navbar-inner">
-    <a href="/" class="nav-logo brand-mark"><span class="brand-dot"></span>Unity <span>Beatz</span> Lab</a>
-    <div class="nav-links"><a href="/beats.html" class="nav-link">Beats</a><a href="/explore.html" class="nav-link">Explore</a><a href="/upload-beat.html" class="nav-link nav-pill">Upload Beat</a><a href="/profile.html" class="nav-link" id="navProfile" style="display:none">Profile</a><span id="navUserBadge" class="pill green" style="display:none"></span><a href="/login.html" class="nav-link" id="navLogin">Login</a><a href="/register.html" class="nav-link" id="navRegister">Join</a><button id="navLogout" class="nav-link" style="display:none;background:none;border:none;cursor:pointer;color:#ff9f9f">Logout</button></div>
-    <button class="nav-mobile-toggle" id="mobileToggle">☰</button></div>
-    <div class="nav-mobile-menu" id="mobileMenu"><a href="/beats.html">Beats</a><a href="/explore.html">Explore</a><a href="/upload-beat.html">Upload Beat</a><a href="/profile.html" id="mobileNavProfile" style="display:none">Profile</a><a href="/login.html" id="mobileNavLogin">Login</a><a href="/register.html" id="mobileNavRegister">Join</a><button id="mobileNavLogout" style="display:none;color:#ff9f9f;background:none;border:none;padding:0;text-align:left">Logout</button></div>
-  </nav>
-  <main class="page"><div class="container" style="max-width:980px" id="beatPage"><div class="empty">Inapakia beat...</div></div></main>
+  <div id="site-header"></div>
+
+  <main id="main" class="page">
+    <div class="container" id="beatPage">
+      <div class="loading-block">
+        <div class="spinner spinner-md"></div>
+        <span class="font-mono text-sm">Inapakia beat...</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-container" class="toast-container"></div>
+
   <script src="/js/app.js"></script>
   <script src="/js/pages/beat.js"></script>
 </body>
