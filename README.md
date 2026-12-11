@@ -46,9 +46,14 @@ App: `http://localhost:3001`
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (uploads in production)
 
 ## Deploy to Vercel
-The repo is Vercel-ready: `server.js` at the project root exports the Express app,
-`vercel.json` sets the function limits, and static files in `public/` are served
-from Vercel's CDN (Express static is ignored on Vercel).
+The repo is Vercel-ready: `server.js` at the project root exports the Express app
+and `vercel.json` declares it as a single Vercel Service. Static files in `public/`
+are served from Vercel's CDN (Express static is ignored on Vercel).
+
+> Vercel's new import flow auto-detects more than one app in this repo (the root
+> Node entry and the `backend/` Express folder). The `services` block in
+> `vercel.json` pins everything to one service named `app`, so the import screen
+> no longer asks you to configure multiple services. Keep Root Directory as `./`.
 
 1. Create a hosted MySQL database (PlanetScale, Railway, Aiven, etc.) and import
    `unity_beatz_lab.sql`.
